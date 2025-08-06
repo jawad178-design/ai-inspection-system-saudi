@@ -1,0 +1,92 @@
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory used by tools like istanbul
+coverage/
+
+# nyc test coverage
+.nyc_output
+
+# Grunt intermediate storage
+.grunt
+
+# Bower dependency directory
+bower_components
+
+# node_modules (if you add any in future)
+node_modules/
+
+# Dependency directories
+jspm_packages/
+
+# Optional npm cache directory
+.npm
+
+# Optional REPL history
+.node_repl_history
+
+# Output of 'npm pack'
+*.tgz
+
+# Yarn Integrity file
+.yarn-integrity
+
+# dotenv environment variables file
+.env
+
+# Laravel specific
+/laravel_backend/vendor/
+/laravel_backend/public/storage
+/laravel_backend/storage/*.key
+/laravel_backend/.env.backup
+/laravel_backend/.phpunit.result.cache
+/laravel_backend/Homestead.json
+/laravel_backend/Homestead.yaml
+
+# Python specific
+/python_ai_service/__pycache__/
+/python_ai_service/models/__pycache__/
+/python_ai_service/utils/__pycache__/
+/python_ai_service/data/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+*.so
+.Python
+env/
+venv/
+.venv/
+pip-log.txt
+
+# Temporary files
+*.tmp
+*.temp
+
+# User-specific files
+.user

@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تقرير زيارة ميدانية - RS027203</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap');
+        
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .progress-circle {
+            transform: rotate(-90deg);
+        }
+        
+        .progress-circle circle {
+            transition: stroke-dashoffset 0.5s ease;
+        }
+        
+        .tab-active {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+        
+        .category-circle {
+            transition: all 0.3s ease;
+        }
+        
+        .category-circle:hover {
+            transform: scale(1.05);
+        }
+        
+        .inspection-item {
+            transition: all 0.3s ease;
+        }
+        
+        .inspection-item.expanded {
+            background-color: #f8fafc;
+        }
+        
+        .status-passed { color: #16a34a; }
+        .status-warning { color: #eab308; }
+        .status-failed { color: #dc2626; }
+        .status-na { color: #6b7280; }
+        
+        .bg-passed { background-color: #16a34a; }
+        .bg-warning { background-color: #eab308; }
+        .bg-failed { background-color: #dc2626; }
+        .bg-na { background-color: #6b7280; }
+        
+        .save-indicator {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .save-indicator.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-xl font-bold text-gray-900">تقرير زيارة ميدانية</h1>
+                </div>
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <span class="text-sm text-gray-600">تقرير رقم: RS027203</span>
+                    <div class="w-12 h-12 bg-gray-800 rounded-lg flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 2L3 7v11a1 1 0 001 1h12a1 1 0 001-1V7l-7-5z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex space-x-8 space-x-reverse">
+                <button class="tab-active px-4 py-3 text-sm font-medium rounded-t-lg">المؤشرات</button>
+                <button class="px-4 py-3 text-sm font-medium text-gray-600 hover:text-gray-900">التفاصيل</button>
+                <button class="px-4 py-3 text-sm font-medium text-gray-600 hover:text-gray-900">المعلومات</button>
+                <button class="px-4 py-3 text-sm font-medium text-gray-600 hover:text-gray-900">فريقنا وطاقمنا</button>
+                <button class="px-4 py-3 text-sm font-medium text-gray-600 hover:text-gray-900">التفاصيل الذكية</button>
+                <button class="px-4 py-3 text-sm font-medium text-gray-600 hover:text-gray-900">المستخدمات</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <!-- Top Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <!-- Overall Progress -->
+            <div class="bg-white rounded-lg shadow p-6">
+                <h3 class="text-lg font-semibold text-gray-900 mb-4">المؤشر العام لجودة الوحدة</h3>
+                <div class="flex items-center justify-center">
+                    <div class="relative w-32 h-32">
+                        <svg class="progress-circle w-32 h-32" viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="54" fill="none" stroke="#e5e7eb" stroke-width="8"/>
+                            <circle cx="60" cy="60" r="54" fill="none" stroke="#16a34a" stroke-width="8" 
+                                    stroke-dasharray="339.292" stroke-dashoffset="87.816"/>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-green-600">74%</div>
+                                <div class="text-xs text-gray-600">ممتاز</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="lg:col-span-2 grid grid-cols-2 gap-4">
+                <div class="bg-white rounded-lg shadow p-4">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-green-600" id="passedCount">160</div>
+                        <div class="text-sm text-gray-600">مجتاز</div>
+                        <div class="text-xs text-green-600">74%</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-yellow-600" id="warningCount">34</div>
+                        <div class="text-sm text-gray-600">شبه مجتاز</div>
+                        <div class="text-xs text-yellow-600">16%</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-red-600" id="failedCount">17</div>
+                        <div class="text-sm text-gray-600">غير مجتاز</div>
+                        <div class="text-xs text-red-600">8%</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow p-4">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-gray-600" id="naCount">4</div>
+                        <div class="text-sm text-gray-600">غير قابل للقياس</div>
+                        <div class="text-xs text-gray-600">2%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories Grid -->
+        <div class="bg-white rounded-lg shadow p-6 mb-8">
+            <h3 class="text-lg font-semibold text-gray-900 mb-6">المؤشرات الفرعية</h3>
+            <div class="grid grid-cols-3 md:grid-cols-6 lg:grid-cols-9 gap-4" id="categoriesGrid">
+                <!-- Categories will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Detailed Inspection Form -->
+        <div class="bg-white rounded-lg shadow p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-lg font-semibold text-gray-900">نموذج فحص الموقع العام</h3>
+                <div class="flex space-x-4 space-x-reverse">
+                    <button onclick="filterItems('failed')" class="px-4 py-2 bg-red-100 text-red-700 rounded-lg text-sm hover:bg-red-200">
+                        العناصر الفاشلة
+                    </button>
+                    <button onclick="filterItems('warning')" class="px-4 py-2 bg-yellow-100 text-yellow-700 rounded-lg text-sm hover:bg-yellow-200">
+                        العناصر التحذيرية
+                    </button>
+                    <button onclick="filterItems('all')" class="px-4 py-2 bg-blue-100 text-blue-700 rounded-lg text-sm hover:bg-blue-200">
+                        جميع العناصر
+                    </button>
+                </div>
+            </div>
+            
+            <div id="inspectionForm">
+                <!-- Inspection categories will be populated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-8 flex justify-between items-center">
+            <div class="flex space-x-4 space-x-reverse">
+                <button onclick="saveInspection()" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition">
+                    حفظ التقرير
+                </button>
+                <button onclick="showReviewModal()" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition">
+                    مراجعة قبل الحفظ
+                </button>
+                <button onclick="exportPDF()" class="bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition">
+                    تصدير PDF
+                </button>
+            </div>
+            <div class="save-indicator text-sm text-green-600" id="saveIndicator">
+                ✓ تم الحفظ التلقائي
+            </div>
+        </div>
+    </main>
+
+    <!-- Review Modal -->
+    <div id="reviewModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg max-w-4xl w-full max-h-96 overflow-y-auto">
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-lg font-semibold">ملخص التقرير</h3>
+                        <button onclick="closeReviewModal()" class="text-gray-400 hover:text-gray-600">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="reviewContent">
+                        <!-- Review content will be populated by JavaScript -->
+                    </div>
+                    <div class="mt-6 flex justify-end space-x-4 space-x-reverse">
+                        <button onclick="closeReviewModal()" class="px-4 py-2 bg-gray-300 text-gray-700 rounded hover:bg-gray-400">
+                            إلغاء
+                        </button>
+                        <button onclick="confirmSave()" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+                            تأكيد الحفظ
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Inspection data structure
+        const inspectionData = {
+            reportId: "RS027203",
+            overallScore: 74,
+            lastSaved: new Date(),
+            categories: [
+                {
+                    id: 1,
+                    title: "جودة نوعية الأفياش الخارجية",
+                    code: "SBC 401-410",
+                    score: 69,
+                    items: [
+                        {
+                            id: "1.1",
+                            text: "ملاحظة: في حال عدم وجود عزل مرئي أعلى الخزان، يُوصى بمراجعة تقرير المقاول أو إجراء فحص ميداني داخلي للتحقق من وجود طبقة العزل.",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "1.2",
+                            text: "في الأماكن المعرضة للماء المباشر: IP55 أو أعلى",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "1.3",
+                            text: "مقاومة للرطوبة والصدأ",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "1.4",
+                            text: "موصلة بالأرضي",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "1.5",
+                            text: "على ارتفاع لا يقل عن 30 سم من الأرض",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    title: "جودة الإنارة الخارجية المستخدمة",
+                    code: "SBC 401-410",
+                    score: 80,
+                    items: [
+                        {
+                            id: "2.1",
+                            text: "تصنيف IP65 أو أعلى (SBC 401 – 410)",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "2.2",
+                            text: "استخدام مصابيح LED معتمدة",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "2.3",
+                            text: "توزيع الضوء لا يسبب وهجًا",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "2.4",
+                            text: "تأريض الإنارة",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "2.5",
+                            text: "تركيبها بقاطع مستقل",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        }
+                    ]
+                },
+                {
+                    id: 3,
+                    title: "التأكد من معايير السلامة الكهربائية",
+                    code: "SBC 401-410",
+                    score: 77,
+                    items: [
+                        {
+                            id: "3.1",
+                            text: "لا توجد أسلاك مكشوفة",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "3.2",
+                            text: "جميع الدوائر مؤرضة",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "3.3",
+                            text: "القواطع الكهربائية موزعة حسب الأحمال",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "3.4",
+                            text: "ألوان الأسلاك مطابقة",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "3.5",
+                            text: "عدم وجود توصيلات غير معزولة",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        }
+                    ]
+                },
+                {
+                    id: 4,
+                    title: "التأكد من سلامة طبلون الكهرباء",
+                    code: "SBC 401-410",
+                    score: 81,
+                    items: [
+                        {
+                            id: "4.1",
+                            text: "صندوق معتمد ومغلق بإحكام",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "4.2",
+                            text: "ملاحظة: في حال عدم وجود شبك حماية أسفل غطاء الخزان الأرضي، يُعد ذلك خطرًا على السلامة العامة ويجب تركيبه فورًا",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "4.3",
+                            text: "تأريض كامل للطبلون",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "4.4",
+                            text: "ملاحظة: في حال عدم وجود عزل مرئي أعلى الخزان، يُوصى بمراجعة تقرير المقاول أو إجراء فحص ميداني داخلي للتحقق من وجود طبقة العزل",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "4.5",
+                            text: "لا توجد توصيلات مرتخية",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        }
+                    ]
+                },
+                {
+                    id: 5,
+                    title: "ميول أرضيات الحوش الخارجية مناسبة لتصريف المياه",
+                    code: "SBC 701-307",
+                    score: 84,
+                    items: [
+                        {
+                            id: "5.1",
+                            text: "الميل لا يقل عن 1% (SBC 701 – 307)",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "5.2",
+                            text: "لا توجد مناطق منخفضة لتجمع المياه",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "5.3",
+                            text: "تصريف سليم حول المداخل والبوابات",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "5.4",
+                            text: "استخدام مواد غير زلقة",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "5.5",
+                            text: "التأكد من اختبار تدفق المياه فعليًا",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        }
+                    ]
+                },
+                {
+                    id: 6,
+                    title: "التأكد من وجود فواصل التمدد للأرضيات",
+                    code: "SBC 304",
+                    score: 94,
+                    items: [
+                        {
+                            id: "6.1",
+                            text: "وجود فواصل تمدد كل 4-6 أمتار",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "6.2",
+                            text: "فواصل مملوءة بمواد مرنة",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "6.3",
+                            text: "مغطاة بشكل آمن",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "6.4",
+                            text: "مطابقة لكود SBC 304",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        }
+                    ]
+                },
+                {
+                    id: 7,
+                    title: "موقع غطاء الخزان سليم ولا يعيق الحركة",
+                    code: "SBC 700",
+                    score: 67,
+                    items: [
+                        {
+                            id: "7.1",
+                            text: "لا يعيق المشاة أو السيارات",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "7.2",
+                            text: "مستوى الغطاء مع الأرض",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        },
+                        {
+                            id: "7.3",
+                            text: "الغطاء محكم وآمن",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        }
+                    ]
+                },
+                {
+                    id: 8,
+                    title: "شبك الحماية أسفل غطاء الخزان",
+                    code: "SBC 700",
+                    score: 58,
+                    items: [
+                        {
+                            id: "8.1",
+                            text: "ملاحظة: في حال عدم وجود شبك حماية أسفل غطاء الخزان الأرضي، يُعد ذلك خطرًا على السلامة العامة ويجب تركيبه فورًا",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        }
+                    ]
+                },
+                {
+                    id: 9,
+                    title: "العزل المائي أعلى الخزان",
+                    code: "SBC 700",
+                    score: 63,
+                    items: [
+                        {
+                            id: "9.1",
+                            text: "ملاحظة: في حال عدم وجود عزل مرئي أعلى الخزان، يُوصى بمراجعة تقرير المقاول أو إجراء فحص ميداني داخلي للتحقق من وجود طبقة العزل",
+                            status: null,
+                            image: null,
+                            notes: ""
+                        }
+                    ]
+                }
+            ]
+        };
+
+        // Initialize dashboard
+        function initializeDashboard() {
+            renderCategoriesGrid();
+            renderInspectionForm();
+            updateStatistics();
+            startAutoSave();
+        }
+
+        // Render categories grid
+        function renderCategoriesGrid() {
+            const grid = document.getElementById('categoriesGrid');
+            grid.innerHTML = '';
+
+            inspectionData.categories.slice(0, 9).forEach(category => {
+                const categoryElement = document.createElement('div');
+                categoryElement.className = 'category-circle text-center cursor-pointer';
+                categoryElement.onclick = () => scrollToCategory(category.id);
+                
+                const color = getScoreColor(category.score);
+                categoryElement.innerHTML = `
+                    <div class="relative w-16 h-16 mx-auto mb-2">
+                        <svg class="progress-circle w-16 h-16" viewBox="0 0 60 60">
+                            <circle cx="30" cy="30" r="25" fill="none" stroke="#e5e7eb" stroke-width="4"/>
+                            <circle cx="30" cy="30" r="25" fill="none" stroke="${color}" stroke-width="4" 
+                                    stroke-dasharray="157.08" stroke-dashoffset="${157.08 * (1 - category.score / 100)}"/>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="text-xs font-bold" style="color: ${color}">${category.score}%</span>
+                        </div>
+                    </div>
+                    <div class="text-xs text-gray-700 text-center leading-tight">${category.title.substring(0, 20)}...</div>
+                `;
+                
+                grid.appendChild(categoryElement);
+            });
+        }
+
+        // Render inspection form
+        function renderInspectionForm() {
+            const form = document.getElementById('inspectionForm');
+            form.innerHTML = '';
+
+            inspectionData.categories.forEach(category => {
+                const categoryElement = document.createElement('div');
+                categoryElement.id = `category-${category.id}`;
+                categoryElement.className = 'border border-gray-200 rounded-lg mb-4';
+                
+                const score = category.score;
+                const color = getScoreColor(score);
+                
+                categoryElement.innerHTML = `
+                    <div class="p-4 bg-gray-50 cursor-pointer" onclick="toggleCategory(${category.id})">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center space-x-3 space-x-reverse">
+                                <div class="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold" style="background-color: ${color}">
+                                    ${score}%
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">${category.title}</h4>
+                                    <p class="text-sm text-gray-600">${category.code}</p>
+                                </div>
+                            </div>
+                            <svg class="w-5 h-5 text-gray-400 transform transition-transform" id="arrow-${category.id}">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div id="items-${category.id}" class="hidden">
+                        ${category.items.map(item => `
+                            <div class="p-4 border-t border-gray-200 inspection-item">
+                                <div class="flex justify-between items-start mb-3">
+                                    <div class="flex-1 ml-4">
+                                        <p class="text-sm text-gray-900 mb-2">${item.text}</p>
+                                    </div>
+                                    <div class="flex space-x-2 space-x-reverse">
+                                        <button onclick="setItemStatus('${item.id}', 'passed')" 
+                                                class="px-3 py-1 rounded text-xs ${item.status === 'passed' ? 'bg-green-600 text-white' : 'bg-green-100 text-green-700 hover:bg-green-200'}">
+                                            ✅ مجتاز
+                                        </button>
+                                        <button onclick="setItemStatus('${item.id}', 'warning')" 
+                                                class="px-3 py-1 rounded text-xs ${item.status === 'warning' ? 'bg-yellow-600 text-white' : 'bg-yellow-100 text-yellow-700 hover:bg-yellow-200'}">
+                                            ⚠️ شبه مجتاز
+                                        </button>
+                                        <button onclick="setItemStatus('${item.id}', 'failed')" 
+                                                class="px-3 py-1 rounded text-xs ${item.status === 'failed' ? 'bg-red-600 text-white' : 'bg-red-100 text-red-700 hover:bg-red-200'}">
+                                            ❌ غير مجتاز
+                                        </button>
+                                        <button onclick="setItemStatus('${item.id}', 'not_applicable')" 
+                                                class="px-3 py-1 rounded text-xs ${item.status === 'not_applicable' ? 'bg-gray-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200'}">
+                                            ⛔ غير قابل للقياس
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="flex space-x-4 space-x-reverse">
+                                    <input type="file" accept="image/*" onchange="uploadImage('${item.id}', this)" 
+                                           class="text-sm text-gray-600 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                                    <input type="text" placeholder="ملاحظات..." value="${item.notes}" 
+                                           onchange="updateNotes('${item.id}', this.value)"
+                                           class="flex-1 px-3 py-2 border border-gray-300 rounded text-sm">
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+                
+                form.appendChild(categoryElement);
+            });
+        }
+
+        // Toggle category expansion
+        function toggleCategory(categoryId) {
+            const items = document.getElementById(`items-${categoryId}`);
+            const arrow = document.getElementById(`arrow-${categoryId}`);
+            
+            if (items.classList.contains('hidden')) {
+                items.classList.remove('hidden');
+                arrow.style.transform = 'rotate(180deg)';
+            } else {
+                items.classList.add('hidden');
+                arrow.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // Set item status
+        function setItemStatus(itemId, status) {
+            inspectionData.categories.forEach(category => {
+                const item = category.items.find(i => i.id === itemId);
+                if (item) {
+                    item.status = status;
+                }
+            });
+            
+            updateStatistics();
+            updateCategoryScores();
+            renderCategoriesGrid();
+            showSaveIndicator();
+        }
+
+        // Update notes
+        function updateNotes(itemId, notes) {
+            inspectionData.categories.forEach(category => {
+                const item = category.items.find(i => i.id === itemId);
+                if (item) {
+                    item.notes = notes;
+                }
+            });
+            showSaveIndicator();
+        }
+
+        // Upload image
+        function uploadImage(itemId, input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    inspectionData.categories.forEach(category => {
+                        const item = category.items.find(i => i.id === itemId);
+                        if (item) {
+                            item.image = e.target.result;
+                        }
+                    });
+                    showSaveIndicator();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Get score color
+        function getScoreColor(score) {
+            if (score >= 80) return '#16a34a'; // Green
+            if (score >= 60) return '#eab308'; // Yellow
+            if (score >= 40) return '#f97316'; // Orange
+            return '#dc2626'; // Red
+        }
+
+        // Update statistics
+        function updateStatistics() {
+            let passed = 0, warning = 0, failed = 0, notApplicable = 0, total = 0;
+            
+            inspectionData.categories.forEach(category => {
+                category.items.forEach(item => {
+                    total++;
+                    switch (item.status) {
+                        case 'passed': passed++; break;
+                        case 'warning': warning++; break;
+                        case 'failed': failed++; break;
+                        case 'not_applicable': notApplicable++; break;
+                        default: passed++; break; // Default to passed
+                    }
+                });
+            });
+            
+            document.getElementById('passedCount').textContent = passed;
+            document.getElementById('warningCount').textContent = warning;
+            document.getElementById('failedCount').textContent = failed;
+            document.getElementById('naCount').textContent = notApplicable;
+            
+            // Update overall score
+            const overallScore = Math.round((passed / total) * 100);
+            inspectionData.overallScore = overallScore;
+            
+            // Update progress circle
+            const circle = document.querySelector('.progress-circle circle:last-child');
+            const circumference = 339.292;
+            const offset = circumference * (1 - overallScore / 100);
+            circle.style.strokeDashoffset = offset;
+            
+            // Update percentage text
+            document.querySelector('.progress-circle').nextElementSibling.querySelector('.text-2xl').textContent = `${overallScore}%`;
+        }
+
+        // Update category scores
+        function updateCategoryScores() {
+            inspectionData.categories.forEach(category => {
+                let passed = 0, total = 0;
+                category.items.forEach(item => {
+                    total++;
+                    if (item.status === 'passed' || !item.status) passed++;
+                });
+                category.score = total > 0 ? Math.round((passed / total) * 100) : 0;
+            });
+        }
+
+        // Filter items
+        function filterItems(filter) {
+            inspectionData.categories.forEach(category => {
+                const categoryElement = document.getElementById(`category-${category.id}`);
+                let hasVisibleItems = false;
+                
+                category.items.forEach(item => {
+                    const itemElement = categoryElement.querySelector(`[onclick*="${item.id}"]`).closest('.inspection-item');
+                    let shouldShow = false;
+                    
+                    switch (filter) {
+                        case 'failed':
+                            shouldShow = item.status === 'failed';
+                            break;
+                        case 'warning':
+                            shouldShow = item.status === 'warning';
+                            break;
+                        case 'all':
+                            shouldShow = true;
+                            break;
+                    }
+                    
+                    if (shouldShow) {
+                        itemElement.style.display = 'block';
+                        hasVisibleItems = true;
+                    } else {
+                        itemElement.style.display = 'none';
+                    }
+                });
+                
+                // Show/hide category based on visible items
+                if (filter !== 'all') {
+                    categoryElement.style.display = hasVisibleItems ? 'block' : 'none';
+                } else {
+                    categoryElement.style.display = 'block';
+                }
+            });
+        }
+
+        // Scroll to category
+        function scrollToCategory(categoryId) {
+            const element = document.getElementById(`category-${categoryId}`);
+            element.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Show save indicator
+        function showSaveIndicator() {
+            const indicator = document.getElementById('saveIndicator');
+            indicator.classList.add('show');
+            setTimeout(() => {
+                indicator.classList.remove('show');
+            }, 2000);
+        }
+
+        // Auto save
+        function startAutoSave() {
+            setInterval(() => {
+                saveInspection(true);
+            }, 60000); // Save every 60 seconds
+        }
+
+        // Save inspection
+        function saveInspection(isAutoSave = false) {
+            inspectionData.lastSaved = new Date();
+            localStorage.setItem('inspectionData', JSON.stringify(inspectionData));
+            
+            if (!isAutoSave) {
+                alert('تم حفظ التقرير بنجاح');
+            } else {
+                showSaveIndicator();
+            }
+        }
+
+        // Show review modal
+        function showReviewModal() {
+            const modal = document.getElementById('reviewModal');
+            const content = document.getElementById('reviewContent');
+            
+            let passed = 0, warning = 0, failed = 0, notApplicable = 0;
+            
+            inspectionData.categories.forEach(category => {
+                category.items.forEach(item => {
+                    switch (item.status) {
+                        case 'passed': passed++; break;
+                        case 'warning': warning++; break;
+                        case 'failed': failed++; break;
+                        case 'not_applicable': notApplicable++; break;
+                        default: passed++; break;
+                    }
+                });
+            });
+            
+            content.innerHTML = `
+                <div class="grid grid-cols-4 gap-4 mb-6">
+                    <div class="text-center p-4 bg-green-50 rounded">
+                        <div class="text-2xl font-bold text-green-600">${passed}</div>
+                        <div class="text-sm text-green-700">مجتاز</div>
+                    </div>
+                    <div class="text-center p-4 bg-yellow-50 rounded">
+                        <div class="text-2xl font-bold text-yellow-600">${warning}</div>
+                        <div class="text-sm text-yellow-700">شبه مجتاز</div>
+                    </div>
+                    <div class="text-center p-4 bg-red-50 rounded">
+                        <div class="text-2xl font-bold text-red-600">${failed}</div>
+                        <div class="text-sm text-red-700">غير مجتاز</div>
+                    </div>
+                    <div class="text-center p-4 bg-gray-50 rounded">
+                        <div class="text-2xl font-bold text-gray-600">${notApplicable}</div>
+                        <div class="text-sm text-gray-700">غير قابل للقياس</div>
+                    </div>
+                </div>
+                <div class="text-center p-6 bg-blue-50 rounded">
+                    <div class="text-3xl font-bold text-blue-600">${inspectionData.overallScore}%</div>
+                    <div class="text-lg text-blue-700">النتيجة الإجمالية</div>
+                </div>
+            `;
+            
+            modal.classList.remove('hidden');
+        }
+
+        // Close review modal
+        function closeReviewModal() {
+            document.getElementById('reviewModal').classList.add('hidden');
+        }
+
+        // Confirm save
+        function confirmSave() {
+            saveInspection();
+            closeReviewModal();
+        }
+
+        // Export PDF
+        function exportPDF() {
+            alert('ميزة تصدير PDF ستكون متاحة قريباً');
+        }
+
+        // Load saved data on page load
+        function loadSavedData() {
+            const saved = localStorage.getItem('inspectionData');
+            if (saved) {
+                const parsedData = JSON.parse(saved);
+                // Merge saved data with current structure
+                Object.assign(inspectionData, parsedData);
+            }
+        }
+
+        // Initialize dashboard when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSavedData();
+            initializeDashboard();
+        });
+    </script>
+</body>
+</html>

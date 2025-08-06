@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام تقارير الفحص الهندسي - Professional Inspection Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+        
+        .feature-icon {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .bg-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f1f5f9' fill-opacity='0.4'%3E%3Ccircle cx='60' cy='60' r='8'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .dashboard-preview {
+            background: linear-gradient(45deg, #f0f9ff, #e0e7ff);
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .stats-demo {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 bg-pattern">
+    <!-- Header -->
+    <header class="hero-gradient text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-10"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="text-center">
+                <!-- Logo/Icon -->
+                <div class="w-20 h-20 bg-white bg-opacity-20 rounded-full mx-auto mb-6 flex items-center justify-center">
+                    <i data-lucide="clipboard-check" class="w-10 h-10 text-white"></i>
+                </div>
+                
+                <!-- Main Title -->
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                    نظام تقارير الفحص الهندسي
+                </h1>
+                <h2 class="text-xl md:text-2xl font-light mb-8 opacity-90">
+                    Professional Inspection Dashboard System
+                </h2>
+                
+                <!-- Subtitle -->
+                <p class="text-lg md:text-xl max-w-3xl mx-auto leading-relaxed opacity-90">
+                    نظام شامل لإدارة وعرض تقارير الفحص الهندسي للعقارات مع دعم كامل للغة العربية ومتوافق مع كود البناء السعودي
+                </p>
+                
+                <!-- Quick Stats -->
+                <div class="flex justify-center space-x-8 space-x-reverse mt-12">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold">27</div>
+                        <div class="text-sm opacity-80">فئة فحص</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold">100%</div>
+                        <div class="text-sm opacity-80">متوافق مع SBC</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold">RTL</div>
+                        <div class="text-sm opacity-80">دعم كامل للعربية</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboards Section -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    اختر واجهة العمل المناسبة
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    نوفر واجهتين متخصصتين لتلبية احتياجات المهندسين والعملاء على حد سواء
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Engineer Dashboard Card -->
+                <div class="card-hover bg-white rounded-2xl shadow-xl overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-600 to-blue-700 p-8 text-white">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-white bg-opacity-20 rounded-lg flex items-center justify-center ml-4">
+                                <i data-lucide="hard-hat" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">لوحة المهندس</h3>
+                                <p class="opacity-90">Engineer Dashboard</p>
+                            </div>
+                        </div>
+                        <p class="text-lg opacity-90">
+                            واجهة شاملة للمهندسين لإجراء الفحوصات الميدانية وتوثيق النتائج
+                        </p>
+                    </div>
+                    
+                    <div class="p-8">
+                        <!-- Features List -->
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-center">
+                                <i data-lucide="check-circle" class="w-5 h-5 text-green-500 ml-3"></i>
+                                <span>نموذج فحص تفاعلي مع جميع الفئات الـ27</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i data-lucide="camera" class="w-5 h-5 text-green-500 ml-3"></i>
+                                <span>إمكانية رفع الصور وإضافة الملاحظات</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i data-lucide="save" class="w-5 h-5 text-green-500 ml-3"></i>
+                                <span>حفظ تلقائي كل 60 ثانية</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i data-lucide="download" class="w-5 h-5 text-green-500 ml-3"></i>
+                                <span>تصدير احترافي (PDF، Excel، HTML)</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Dashboard Preview -->
+                        <div class="dashboard-preview">
+                            <div class="text-sm text-gray-600 mb-2">معاينة سريعة:</div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm">الأفياش الكهربائية</span>
+                                <span class="stats-demo">75%</span>
+                            </div>
+                        </div>
+                        
+                        <!-- CTA Button -->
+                        <a href="engineer-dashboard.html" 
+                           class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-4 px-6 rounded-lg transition-colors flex items-center justify-center mt-8">
+                            <i data-lucide="clipboard-check" class="w-5 h-5 ml-2"></i>
+                            بدء الفحص الهندسي
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Client Dashboard Card -->
+                <div class="card-hover bg-white rounded-2xl shadow-xl overflow-hidden">
+                    <div class="bg-gradient-to-r from-green-600 to-green-700 p-8 text-white">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-white bg-opacity-20 rounded-lg flex items-center justify-center ml-4">
+                                <i data-lucide="presentation" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">لوحة العميل</h3>
+                                <p class="opacity-90">Client Dashboard</p>
+                            </div>
+                        </div>
+                        <p class="text-lg opacity-90">
+                            عرض احترافي للنتائج والتقارير مع إحصائيات شاملة ومؤشرات بصرية
+                        </p>
+                    </div>
+                    
+                    <div class="p-8">
+                        <!-- Features List -->
+                        <div class="space-y-4 mb-8">
+                            <div class="flex items-center">
+                                <i data-lucide="bar-chart-3" class="w-5 h-5 text-green-500 ml-3"></i>
+                                <span>إحصائيات حقيقية ومؤشرات تفاعلية</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i data-lucide="file-text" class="w-5 h-5 text-green-500 ml-3"></i>
+                                <span>تقارير جميلة وتصدير احترافي</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i data-lucide="refresh-cw" class="w-5 h-5 text-green-500 ml-3"></i>
+                                <span>تحديث فوري من بيانات المهندس</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i data-lucide="share-2" class="w-5 h-5 text-green-500 ml-3"></i>
+                                <span>مشاركة سهلة وطباعة مباشرة</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Dashboard Preview -->
+                        <div class="dashboard-preview">
+                            <div class="text-sm text-gray-600 mb-2">معاينة سريعة:</div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm">النتيجة الإجمالية</span>
+                                <span class="stats-demo">82%</span>
+                            </div>
+                        </div>
+                        
+                        <!-- CTA Button -->
+                        <a href="client-dashboard.html" 
+                           class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-4 px-6 rounded-lg transition-colors flex items-center justify-center mt-8">
+                            <i data-lucide="presentation" class="w-5 h-5 ml-2"></i>
+                            عرض التقارير
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    مميزات النظام
+                </h2>
+                <p class="text-xl text-gray-600">
+                    نظام متكامل يجمع بين السهولة والاحترافية
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i data-lucide="globe" class="w-8 h-8 text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">دعم كامل للعربية</h3>
+                    <p class="text-gray-600">تصميم RTL مع خط Cairo الجميل ودعم كامل للنصوص العربية</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-green-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i data-lucide="calculator" class="w-8 h-8 text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">حسابات دقيقة</h3>
+                    <p class="text-gray-600">إحصائيات حقيقية من بيانات المهندس مع منطق نقاط محدث</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i data-lucide="file-down" class="w-8 h-8 text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">تصدير احترافي</h3>
+                    <p class="text-gray-600">PDF متعدد الصفحات، Excel منظم، HTML للطباعة</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-8 h-8 text-yellow-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">متوافق مع SBC</h3>
+                    <p class="text-gray-600">جميع الفئات الـ27 من كود البناء السعودي مع الأكواد الصحيحة</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-red-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i data-lucide="zap" class="w-8 h-8 text-red-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">تزامن فوري</h3>
+                    <p class="text-gray-600">البيانات تتحدث بين اللوحتين في الوقت الفعلي</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="text-center p-6">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <i data-lucide="smartphone" class="w-8 h-8 text-indigo-600"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">تصميم متجاوب</h3>
+                    <p class="text-gray-600">يعمل بشكل مثالي على جميع الأجهزة والشاشات</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                    جرب النظام الآن
+                </h2>
+                <p class="text-xl text-gray-600">
+                    ابدأ بالبيانات التجريبية لاستكشاف جميع الميزات
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl p-8 md:p-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">
+                            ابدأ بالبيانات التجريبية
+                        </h3>
+                        <p class="text-gray-600 mb-6">
+                            يحتوي النظام على بيانات تجريبية شاملة تتيح لك استكشاف جميع الميزات دون الحاجة لإدخال بيانات حقيقية
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex items-center">
+                                <i data-lucide="check" class="w-5 h-5 text-green-500 ml-3"></i>
+                                <span>بيانات فحص كاملة لـ5 فئات</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i data-lucide="check" class="w-5 h-5 text-green-500 ml-3"></i>
+                                <span>إحصائيات حقيقية ومؤشرات تفاعلية</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i data-lucide="check" class="w-5 h-5 text-green-500 ml-3"></i>
+                                <span>تصدير التقارير بجميع الصيغ</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-gradient-to-r from-blue-600 to-green-600 rounded-2xl p-8 text-white">
+                            <div class="text-4xl font-bold mb-2">82%</div>
+                            <div class="text-lg opacity-90 mb-4">النتيجة الإجمالية</div>
+                            <div class="grid grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <div class="font-semibold">7</div>
+                                    <div class="opacity-80">مجتاز</div>
+                                </div>
+                                <div>
+                                    <div class="font-semibold">3</div>
+                                    <div class="opacity-80">تحتاج تحسين</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <div class="flex items-center mb-4">
+                        <i data-lucide="clipboard-check" class="w-8 h-8 ml-3"></i>
+                        <span class="text-xl font-bold">نظام تقارير الفحص</span>
+                    </div>
+                    <p class="text-gray-400">
+                        نظام شامل لإدارة وعرض تقارير الفحص الهندسي مع دعم كامل للغة العربية
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">روابط سريعة</h3>
+                    <div class="space-y-2">
+                        <a href="engineer-dashboard.html" class="block text-gray-400 hover:text-white transition-colors">
+                            لوحة المهندس
+                        </a>
+                        <a href="client-dashboard.html" class="block text-gray-400 hover:text-white transition-colors">
+                            لوحة العميل
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">معلومات المطور</h3>
+                    <div class="space-y-2 text-gray-400">
+                        <div>Jawad Khaled</div>
+                        <div>jawad.khaled@st.ul.edu.lb</div>
+                        <div>Lebanese University</div>
+                        <a href="https://github.com/jawad178-design" class="text-blue-400 hover:text-blue-300">
+                            GitHub: @jawad178-design
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 نظام تقارير الفحص الهندسي. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Add smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // Add some interactive animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe cards for animation
+        document.querySelectorAll('.card-hover').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
